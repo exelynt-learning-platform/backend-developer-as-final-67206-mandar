@@ -1,4 +1,5 @@
 services:
+
   db:
     image: postgres:16
     environment:
@@ -12,6 +13,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
   app:
     build: .
     depends_on:
@@ -21,8 +23,11 @@ services:
       DB_URL: jdbc:postgresql://db:5432/booking_db
       DB_USERNAME: booking
       DB_PASSWORD: booking
-      JWT_SECRET: replace-this-with-a-long-random-development-secret-123456789
-      JWT_EXPIRATION: 3600000
-      DDL_AUTO: update
+
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-3600000}
+
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      USER_PASSWORD: ${USER_PASSWORD}
     ports:
       - "8080:8080"
